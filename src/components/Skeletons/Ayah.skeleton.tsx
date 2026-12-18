@@ -1,31 +1,23 @@
-import Skeleton from 'react-loading-skeleton';
-
 export default function AyahSkeleton() {
-    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     return (
-         <div
-         className="ayat-box pt-6 max-w-[61.5rem]" 
-         >
-            <div dir="rtl" className="w-full">
-                <h1 className="ayat-arab">
-                    <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={30}  />
-                </h1>
+        <div className="border-b border-hairline py-7 sm:py-9 space-y-5">
+            <div className="flex items-center justify-between">
+                <div className="skeleton-block h-6 w-12" />
+                <div className="flex items-center gap-2">
+                    <div className="skeleton-block h-7 w-16" />
+                    <div className="skeleton-block h-7 w-7" />
+                    <div className="skeleton-block h-7 w-7" />
+                </div>
             </div>
-            <div className="w-full mt-3">
-                <p className="ayat-tr">
-                    <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={15} />
-                </p>
+            <div className="flex flex-col items-end gap-3">
+                <div className="skeleton-block h-8 w-full max-w-xl" />
+                <div className="skeleton-block h-8 w-3/4 max-w-md" />
             </div>
-            <div className="w-full mt-1.5">
-                <p className="ayat-idn">
-                    <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={15} />
-                </p>
-            </div>
-            <div className="w-full flex justify-start gap-3 mt-3">
-                <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={20} width={50} />
-                <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={20} width={20} />
-                <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={20} width={20} />
+            <div className="space-y-2.5 pt-1">
+                <div className="skeleton-block h-4 w-5/6" />
+                <div className="skeleton-block h-4 w-full" />
+                <div className="skeleton-block h-4 w-2/3" />
             </div>
         </div>
-    )
+    );
 }

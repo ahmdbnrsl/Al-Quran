@@ -1,30 +1,10 @@
-import Skeleton from 'react-loading-skeleton';
-
 export default function DescSurahSkeleton() {
-    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     return (
-        <div className="desc-container">
-             <div className="header-desc">
-                <div>
-                    <p className="desc-nama-latin">
-                        <Skeleton baseColor={!isDarkMode ? '#0d9488' : '#9a3412'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={20} width={60} />
-                    </p>
-                    <p className="desc-arti">
-                        <Skeleton baseColor={!isDarkMode ? '#0d9488' : '#9a3412'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={15} width={50} />
-                    </p>
-                    <p className="desc-tempat-turun">
-                        <Skeleton baseColor={!isDarkMode ? '#0d9488' : '#9a3412'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={15} width={40} />
-                    </p>
-                </div>
-                <div>
-                    <h1 className="desc-nama">
-                        <Skeleton baseColor={!isDarkMode ? '#0d9488' : '#9a3412'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={40} width={60} />
-                    </h1>
-                    <p className="desc-jumlah-ayat">
-                        <Skeleton baseColor={!isDarkMode ? '#0d9488' : '#9a3412'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={20} width={50} />
-                    </p>
-                </div>
-            </div>
+        <div className="py-8 sm:py-10 border-b border-hairline flex flex-col items-center gap-3">
+            <div className="skeleton-block h-10 w-36" />
+            <div className="skeleton-block h-7 w-44" />
+            <div className="skeleton-block h-4 w-32" />
+            <div className="skeleton-block h-3.5 w-52" />
         </div>
-    )
+    );
 }

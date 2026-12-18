@@ -1,31 +1,15 @@
-import Skeleton from 'react-loading-skeleton';
-
 export default function ListSurahSkeleton() {
-    const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-
     return (
-        <div
-        className="surah-box"
-        >
-            <div className="flex items-center gap-3">
-                <div className="icon-star">
-                    <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={20} width={20} />
-                </div>
-                <div className="text-left">
-                    <p className="nama_surah">
-                        <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'} duration={1} height={12} width={100} />
-                    </p>
-                    <p className="arti_surah">
-                        <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'} duration={1} height={12} width={100} />
-                    </p>
-                    <p className="arti_surah">
-                        <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'} duration={1} height={12} width={100} />
-                    </p>
+        <div className="flex items-center justify-between gap-4 rounded-2xl border border-hairline bg-surface px-4 py-3.5">
+            <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                <div className="skeleton-block h-10 w-10 rounded-xl shrink-0" />
+                <div className="space-y-2 flex-1">
+                    <div className="skeleton-block h-3.5 w-28" />
+                    <div className="skeleton-block h-3 w-24" />
+                    <div className="skeleton-block h-2.5 w-20" />
                 </div>
             </div>
-            <div className="nama_surah_ar">
-                <Skeleton baseColor={!isDarkMode ? '#e4e4e7' : '#27272a'} highlightColor={!isDarkMode ? '#fafafa' : '#52525b'}  duration={1} height={20} width={100} />
-            </div>
+            <div className="skeleton-block h-7 w-16 shrink-0" />
         </div>
-    )
+    );
 }
