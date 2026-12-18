@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -7,26 +8,26 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'arab': ['Amiri', 'sans-serif'],
-        'kufi': ['Reem Kufi', 'sans-serif'],
-        'mulish': ['Mulish', 'sans-serif']
+        sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        arab: ['Amiri', 'Georgia', 'serif'],
+        kufi: ['"Reem Kufi"', 'Amiri', 'serif'],
       },
-      backgroundImage: {
-        'dark-theme': "url('/background/darkTheme.jpg')",
-        'light-theme': "url('/background/lightTheme.jpg')",
-        'index-dark': "url('/background/index_dark.jpg')",
-        'index-light': "url('/background/index_light.jpg')",
-        'hero': "url('/background/hero.png')",
-        'footer': "url('/background/footer.png')"
+      colors: {
+        canvas: 'rgb(var(--color-canvas) / <alpha-value>)',
+        surface: 'rgb(var(--color-surface) / <alpha-value>)',
+        subtle: 'rgb(var(--color-subtle) / <alpha-value>)',
+        ink: 'rgb(var(--color-ink) / <alpha-value>)',
+        'ink-secondary': 'rgb(var(--color-ink-secondary) / <alpha-value>)',
+        'ink-muted': 'rgb(var(--color-ink-muted) / <alpha-value>)',
+        hairline: 'rgb(var(--color-hairline) / <alpha-value>)',
+        accent: 'rgb(var(--color-accent) / <alpha-value>)',
+        'accent-hover': 'rgb(var(--color-accent-hover) / <alpha-value>)',
+        'accent-soft': 'rgb(var(--color-accent-soft) / <alpha-value>)',
+        gold: 'rgb(var(--color-gold) / <alpha-value>)',
+        'gold-soft': 'rgb(var(--color-gold-soft) / <alpha-value>)',
       },
-      gridTemplateColumns: {
-          'auto-fit': 'repeat(auto-fit, minmax(20rem, 1fr))'
-      },
-      backgroundSize: {
-          'smaller': '10%'
-      }
     },
   },
   plugins: [],
-}
+};
 

@@ -1,142 +1,184 @@
 @tailwind base;
 @tailwind components;
+@tailwind utilities;
 
 @layer base {
-    @font-face {
-        font-family: 'Mulish';
-        font-style: normal;
-        font-weight: 200 1000;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/mulish/v13/1Ptvg83HX_SGhgqk3wotYKNnBQ.woff2) format('woff2');
-        unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    :root,
+    [data-theme="light"] {
+        --color-canvas: 250 248 244;
+        --color-surface: 255 255 255;
+        --color-subtle: 243 239 231;
+        --color-ink: 29 36 32;
+        --color-ink-secondary: 84 94 88;
+        --color-ink-muted: 128 138 132;
+        --color-hairline: 229 223 212;
+        --color-accent: 15 107 82;
+        --color-accent-hover: 11 88 67;
+        --color-accent-soft: 234 244 240;
+        --color-gold: 164 121 53;
+        --color-gold-soft: 248 242 230;
     }
-    @font-face {
-        font-family: 'Reem Kufi';
-        font-style: normal;
-        font-weight: 400 700;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/reemkufi/v21/2sDcZGJLip7W2J7v7wQzbWW5Kb8VZBHR.woff2) format('woff2');
-        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EFD-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+
+    [data-theme="sepia"] {
+        --color-canvas: 245 237 220;
+        --color-surface: 250 244 231;
+        --color-subtle: 235 224 202;
+        --color-ink: 45 36 25;
+        --color-ink-secondary: 98 83 65;
+        --color-ink-muted: 138 121 100;
+        --color-hairline: 218 205 182;
+        --color-accent: 24 98 76;
+        --color-accent-hover: 18 79 61;
+        --color-accent-soft: 229 235 220;
+        --color-gold: 146 102 38;
+        --color-gold-soft: 238 227 204;
     }
-    @font-face {
-        font-family: 'Amiri';
-        font-style: normal;
-        font-weight: 400;
-        font-display: swap;
-        src: url(https://fonts.gstatic.com/s/amiri/v27/J7aRnpd8CGxBHpUrtLMS7JNKIjk.woff2) format('woff2');
-        unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EFD-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+
+    [data-theme="dark"] {
+        --color-canvas: 18 21 20;
+        --color-surface: 25 30 28;
+        --color-subtle: 33 40 37;
+        --color-ink: 237 234 226;
+        --color-ink-secondary: 169 177 172;
+        --color-ink-muted: 122 132 126;
+        --color-hairline: 46 55 51;
+        --color-accent: 78 184 150;
+        --color-accent-hover: 102 201 169;
+        --color-accent-soft: 24 47 40;
+        --color-gold: 212 173 106;
+        --color-gold-soft: 46 40 28;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        @apply bg-canvas text-ink font-sans transition-colors duration-200;
+    }
+
+    ::selection {
+        background-color: rgb(var(--color-accent) / 0.18);
+        color: rgb(var(--color-ink));
     }
 }
 
 @layer components {
-    * {
-        @apply selection:text-zinc-100 selection:bg-teal-500 dark:selection:text-zinc-900 dark:selection:bg-orange-500
+    .app-shell {
+        @apply min-h-screen flex flex-col bg-canvas text-ink;
     }
-    html {
-        @apply scroll-smooth
+
+    .container-wide {
+        @apply w-full max-w-5xl mx-auto px-4 sm:px-6;
     }
-    .index-box {
-        @apply flex flex-col items-center bg-zinc-50 sm:bg-index-light bg-smaller w-full min-h-screen dark:bg-zinc-900 sm:dark:bg-index-dark
+
+    .container-reading {
+        @apply w-full max-w-3xl mx-auto px-4 sm:px-6;
     }
-    .index-list-box {
-        @apply flex flex-col items-center bg-zinc-100 bg-index-light bg-smaller w-full min-h-screen dark:bg-zinc-900 dark:bg-index-dark
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-accent-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-45 disabled:cursor-not-allowed;
     }
-    .hero-box {
-        @apply gap-5 bg-cover bg-center bg-no-repeat p-5 flex flex-col justify-center items-center w-full bg-hero bg-teal-500 dark:bg-orange-600;
+
+    [data-theme="dark"] .btn-primary {
+        @apply text-canvas;
     }
-    .history-box {
-        @apply w-full max-w-[61.5rem] flex justify-between bg-teal-700 rounded-xl p-5 dark:bg-orange-900
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl border border-hairline bg-surface px-4 py-2 text-sm font-medium text-ink transition-colors duration-150 hover:bg-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:opacity-45 disabled:cursor-not-allowed;
     }
-    .nav-box {
-        @apply z-50 flex shadow-2xl shadow-zinc-300 justify-between items-center sticky top-0 px-5 py-3 w-full bg-zinc-50 dark:bg-zinc-900 dark:shadow-zinc-950
+
+    .btn-icon {
+        @apply inline-flex items-center justify-center rounded-lg p-2 text-ink-secondary transition-colors duration-150 hover:bg-subtle hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
     }
-    .hero-title {
-        @apply text-zinc-50 text-4xl font-kufi dark:text-zinc-900
+
+    .reading-input {
+        @apply w-full rounded-xl border border-hairline bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-ink-muted transition-colors duration-150 focus:border-accent focus:outline-none;
     }
-    .input {
-        @apply w-full font-normal font-mulish outline-0 bg-zinc-100 px-4 py-2 border-2 border-zinc-200 rounded-xl text-zinc-500 focus:border-teal-500 active:border-teal-500 focus:font-medium active:font-medium focus:text-teal-500 active:text-teal-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:focus:border-orange-500 dark:active:border-orange-500 dark:focus:text-orange-500 dark:active:text-orange-500
+
+    /* Arabic typography crafted for clear diacritics (harakat) */
+    .ayah-arabic-text {
+        @apply font-arab text-ink text-right select-text;
+        direction: rtl;
+        unicode-bidi: isolate;
+        line-height: 2.55;
+        word-spacing: 0.1em;
     }
-    .btn {
-        @apply text-sm cursor-pointer flex justify-center font-mulish font-bold mt-6 w-full text-zinc-50 py-2 px-5 rounded-xl bg-teal-500 dark:text-zinc-950 dark:bg-orange-500 hover:scale-[1.025] disabled:hover:scale-100 disabled:cursor-not-allowed
+
+    .ayah-transliteration {
+        @apply text-sm sm:text-[0.9375rem] leading-relaxed text-ink-secondary;
     }
-    .list-surah-container {
-        @apply w-full flex justify-center p-5
+
+    .ayah-transliteration strong {
+        @apply font-semibold text-ink;
     }
-    .list-ayah-container {
-        @apply w-full flex justify-center py-5 sm:p-5
+
+    .ayah-transliteration u {
+        @apply no-underline;
     }
-    .list-surah {
-        @apply w-full max-w-[61.5rem] flex flex-wrap justify-center gap-3
+
+    .ayah-translation {
+        @apply text-[0.96875rem] sm:text-base leading-[1.8] text-ink;
     }
-    .list-ayah {
-        @apply gap-0 w-full max-w-[61.5rem] flex flex-wrap justify-center sm:gap-3
+
+    .surah-card {
+        @apply flex items-center justify-between gap-4 rounded-2xl border border-hairline bg-surface px-4 py-3.5 transition-all duration-150 hover:border-accent/50 hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
     }
-    .surah-box {
-        @apply flex justify-between w-full px-4 py-3 rounded bg-zinc-50 shadow-2xl shadow-zinc-200 border border-zinc-200 items-center dark:bg-zinc-900 dark:shadow-zinc-950 dark:border-zinc-800
+
+    .surah-card:hover {
+        box-shadow: 0 4px 16px -6px rgb(var(--color-ink) / 0.08);
     }
-    .ayat-box {
-        @apply border-0 rounded-none shadow-none flex flex-col w-full p-5 sm:rounded-xl bg-zinc-50 sm:shadow-2xl sm:shadow-zinc-200 sm:border sm:border-zinc-200 items-start dark:bg-zinc-900 sm:dark:shadow-zinc-950 sm:dark:border-zinc-800
+
+    .surah-num-badge {
+        @apply relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-subtle text-xs font-semibold text-ink-secondary transition-colors duration-150;
     }
-    .icon-star {
-        @apply text-teal-500 text-3xl dark:text-orange-500
+
+    .surah-card:hover .surah-num-badge {
+        @apply bg-accent-soft text-accent;
     }
-    .nama_surah {
-        @apply text-zinc-700 font-mulish font-bold text-sm dark:text-zinc-300
-    }
-    .arti_surah {
-        @apply text-zinc-500 text-xs
-    }
-    .nama_surah_ar {
-        @apply text-teal-500 text-3xl font-kufi dark:text-orange-500
-    }
-    .detail-hero {
-        @apply bg-hero bg-center bg-cover bg-no-repeat w-full p-5 flex flex-col items-center bg-teal-500 dark:bg-orange-600
-    }
-    .desc-container {
-        @apply mt-3 w-full max-w-[61.5rem] bg-teal-700 rounded-2xl dark:bg-orange-900
-    }
-    .header-desc {
-        @apply p-5 w-full flex justify-between items-center
-    }
-    .desc-nama-latin {
-        @apply text-lg text-zinc-50 font-mulish font-bold dark:text-zinc-50
-    }
-    .desc-arti {
-        @apply text-sm text-zinc-100 font-mulish font-semibold dark:text-zinc-50
-    }
-    .desc-tempat-turun {
-        @apply text-sm text-teal-300 font-mulish font-semibold dark:text-orange-400
-    }
-    .desc-nama {
-        @apply text-3xl font-kufi text-teal-300 dark:text-orange-400
-    }
-    .desc-jumlah-ayat {
-        @apply font-arab mt-2 text-lg text-teal-300 font-semibold dark:text-orange-400
-    }
-    .ayat-arab {
-        @apply bg-zinc-100 rounded-xl px-2 leading-[4.5rem] text-2xl text-zinc-700 font-arab dark:text-zinc-200 dark:bg-zinc-800
-    }
-    .ayat-nomor {
-        @apply text-2xl text-teal-500 dark:text-orange-500
-    }
-    .ayat-tr {
-        @apply h-full text-sm text-zinc-700 dark:text-zinc-300 font-mulish font-semibold
-    }
-    .ayat-idn {
-        @apply h-full text-sm text-zinc-600 dark:text-zinc-400 font-mulish font-normal
-    }
-    .footer-container {
-        @apply w-full flex border-t border-zinc-200 justify-center bg-zinc-50 dark:bg-zinc-900 dark:border-zinc-800 mt-auto
-    }
-    .footer {
-        @apply px-10 py-10 justify-between w-full max-w-[61.5rem] flex flex-wrap gap-10
-    }
-    .footer-title {
-        @apply font-mulish font-bold text-lg -mt-3 mb-0 border-b-0 text-teal-500 dark:text-orange-500
-    }
-    .footer-navigate {
-        @apply text-sm font-mulish font-normal text-zinc-500 dark:text-zinc-400
+
+    .skeleton-block {
+        @apply animate-pulse rounded-lg bg-subtle;
     }
 }
 
-@tailwind utilities;
+/* Custom subtle range input for murottal player */
+input[type="range"].audio-scrubber {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+input[type="range"].audio-scrubber::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: rgb(var(--color-hairline));
+}
+
+input[type="range"].audio-scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 12px;
+    width: 12px;
+    border-radius: 9999px;
+    background: rgb(var(--color-accent));
+    margin-top: -4px;
+}
+
+input[type="range"].audio-scrubber::-moz-range-track {
+    height: 4px;
+    border-radius: 9999px;
+    background: rgb(var(--color-hairline));
+}
+
+input[type="range"].audio-scrubber::-moz-range-thumb {
+    height: 12px;
+    width: 12px;
+    border: none;
+    border-radius: 9999px;
+    background: rgb(var(--color-accent));
+}

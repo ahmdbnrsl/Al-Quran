@@ -1,15 +1,45 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import ThemeToggle from '../components/ThemeToggle.tsx';
 
 export default function NotFound() {
+    useEffect(() => {
+        document.title = 'Halaman Tidak Ditemukan — Alquranqu';
+    }, []);
+
     return (
-        <div className="p-5 index-box bg-center bg-cover bg-no-repeat bg-light-theme justify-center items-center dark:bg-dark-theme">
-            <h1 className="text-6xl font-mulish font-black text-teal-500 dark:text-orange-500">404</h1>
-            <h2 className="text-center text-2xl mt-3 text-zinc-700 dark:text-zinc-300 font-mono font-extrabold">Halaman Tidak Ditemukan</h2>
-            <div className="mt-5 flex flex-wrap justify-center gap-3 w-full max-w-sm">
-                <Link className="m-0 px-8 btn w-auto rounded-full items-center" to="/">Beranda</Link>
-                <Link className="m-0 px-8 btn w-auto rounded-full items-center" to="/surah">Daftar Surah</Link>
-                <Link className="m-0 px-8 btn w-auto rounded-full items-center" to="/kebijakan_privasi">Kebijakan Privasi</Link>
-            </div>
+        <div className="app-shell">
+            <header className="container-wide flex items-center justify-between py-5">
+                <Link to="/" className="text-base font-bold tracking-tight text-ink">
+                    Alquranqu
+                </Link>
+                <ThemeToggle />
+            </header>
+
+            <main className="flex-1 flex items-center justify-center px-4 py-12">
+                <div className="w-full max-w-md text-center">
+                    <p className="text-sm font-semibold uppercase tracking-widest text-accent">
+                        404
+                    </p>
+                    <h1 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                        Halaman Tidak Ditemukan
+                    </h1>
+                    <p className="mt-2 text-sm text-ink-secondary leading-relaxed">
+                        Halaman yang Anda tuju tidak tersedia atau telah dipindahkan.
+                    </p>
+                    <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                        <Link className="btn-primary" to="/surah">
+                            Daftar Surah
+                        </Link>
+                        <Link className="btn-secondary" to="/">
+                            Beranda
+                        </Link>
+                        <Link className="btn-secondary" to="/kebijakan_privasi">
+                            Kebijakan Privasi
+                        </Link>
+                    </div>
+                </div>
+            </main>
         </div>
     );
 }

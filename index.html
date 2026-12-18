@@ -1,22 +1,41 @@
 <!doctype html>
-<html lang="id">
+<html lang="id" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/logo/light_logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="title" content="Alquranqu" />
-    <meta name="description" content="Al Qur'an dan Terjemahannya" />
+    <meta name="title" content="Alquranqu — Al-Qur'an & Terjemahan Indonesia" />
+    <meta name="description" content="Baca Al-Qur'an online dengan teks Arab yang nyaman dibaca, transliterasi, terjemahan bahasa Indonesia, murottal, dan penanda bacaan lokal." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://alquranqu.vercel.app" />
-    <meta property="og:title" content="Alquranqu" />
-    <meta property="og:description" content="Al Qur'an dan Terjemahannya" />
+    <meta property="og:title" content="Alquranqu — Al-Qur'an & Terjemahan Indonesia" />
+    <meta property="og:description" content="Baca Al-Qur'an online dengan tampilan tenang, nyaman dibaca, dan terjemahan bahasa Indonesia." />
     <meta property="og:image" content="https://alquranqu.vercel.app/logo/og.png" />
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://alquranqu.vercel.app" />
-    <meta property="twitter:title" content="Alquranqu" />
-    <meta property="twitter:description" content="Al Qur'an dan Terjemahannya" />
+    <meta property="twitter:title" content="Alquranqu — Al-Qur'an & Terjemahan Indonesia" />
+    <meta property="twitter:description" content="Baca Al-Qur'an online dengan tampilan tenang, nyaman dibaca, dan terjemahan bahasa Indonesia." />
     <meta property="twitter:image" content="https://alquranqu.vercel.app/logo/og.png" />
-    <title>Alquranqu | Qur'an Online</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Reem+Kufi:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Alquranqu | Al-Qur'an & Terjemahan</title>
+    <script>
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('reading_preferences') || '{}');
+          var theme = saved.theme;
+          if (theme !== 'light' && theme !== 'sepia' && theme !== 'dark') {
+            theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+          if (theme === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

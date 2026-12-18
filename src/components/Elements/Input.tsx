@@ -12,7 +12,7 @@ interface InputProps {
 export default function Input({ type = 'text', text, identify, value, onChanges, styles = '' }: InputProps) {
     return (
         <input
-            className={`input ${styles}`}
+            className={`reading-input ${styles}`}
             type={type}
             placeholder={text}
             id={identify}

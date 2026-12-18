@@ -1,13 +1,13 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import React from 'react';
+import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { ReadingPreferencesProvider } from './context/ReadingPreferencesContext.tsx';
 import ListSurah from './pages/ListSurah.tsx';
 import DetailSurah from './pages/DetailSurah.tsx';
 import PrivacyPolicy from './pages/PrivacyPolicy.tsx';
 import Home from './pages/Home.tsx';
 import NotFound from './pages/404.tsx';
 import './index.css';
-import 'react-loading-skeleton/dist/skeleton.css';
 
 const router = createBrowserRouter([
     {
@@ -37,7 +37,9 @@ const router = createBrowserRouter([
 ]);
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
-  <React.StrictMode>
-    <RouterProvider router={router} />
-  </React.StrictMode>,
+    <React.StrictMode>
+        <ReadingPreferencesProvider>
+            <RouterProvider router={router} />
+        </ReadingPreferencesProvider>
+    </React.StrictMode>,
 );

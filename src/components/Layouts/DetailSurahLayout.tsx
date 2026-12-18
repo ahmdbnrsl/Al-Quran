@@ -6,15 +6,12 @@ import {
 } from 'react';
 import parse from 'html-react-parser';
 import {
-    FaRegCopy,
-    FaRegBookmark,
-    FaRegShareFromSquare,
-    FaBookmark,
-    FaCheck,
     FaArrowLeftLong,
-    FaArrowRightLong
-} from "react-icons/fa6";
-import { IoSearch } from "react-icons/io5";
+    FaArrowRightLong,
+    FaArrowUp,
+    FaBookmark,
+} from 'react-icons/fa6';
+import { IoChevronDown, IoClose, IoSearch } from 'react-icons/io5';
 import {
     useParams,
     useNavigate,
@@ -28,18 +25,20 @@ import type {
 } from '../../types/ResultDetailSurah.interface.ts';
 import type { DataRecent } from '../../types/DataRecent.interface.ts';
 import { detailSurah } from '../../service/FetchData/DetailSurah.service.ts';
+import {
+    clearRecentRead,
+    getCachedSurahDetail,
+    getRecentRead,
+    saveCachedSurahDetail,
+    saveRecentRead,
+} from '../../utils/storage.ts';
+import { formatRevelationPlace, toArabicDigits } from '../../utils/format.ts';
 import Input from '../Elements/Input.tsx';
+import ReadingSettings from '../ReadingSettings.tsx';
+import SurahAudioPlayer from '../SurahAudioPlayer.tsx';
+import AyahItem from '../AyahItem.tsx';
 import AyahSkeleton from '../Skeletons/Ayah.skeleton.tsx';
 import DescSkeleton from '../Skeletons/DescSurah.skeleton.tsx';
-
-function safeJsonParse<T>(raw: string | null): T | null {
-    if (!raw) return null;
-    try {
-        return JSON.parse(raw) as T;
-    } catch {
-        return null;
-    }
-}
 
 export default function DetailSurahLayout() {
     const { id } = useParams();
@@ -49,11 +48,20 @@ export default function DetailSurahLayout() {
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
     const [desc, setDesc] = useState<DetailSurahs | null>(null);
     const [surah, setSurah] = useState<DetailAyat[]>([]);
-    const [recentRead, setRecentRead] = useState<DataRecent | null>(() =>
-        safeJsonParse<DataRecent>(window.localStorage.getItem("recent_read"))
-    );
+    const [recentRead, setRecentRead] = useState<DataRecent | null>(() => getRecentRead());
     const [before, setBefore] = useState<SurahBeforeAfter | false | null>(null);
     const [after, setAfter] = useState<SurahBeforeAfter | false | null>(null);
+    const [searchOpen, setSearchOpen] = useState<boolean>(() => Boolean(searchParams.get('Ayah')));
+    const [infoOpen, setInfoOpen] = useState<boolean>(false);
+    const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setShowScrollTop(window.scrollY > 500);
+        };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const loadSurah = useCallback(async (surahId: string, forceRefresh = false) => {
         setAyahLoading(true);
@@ -68,16 +76,17 @@ export default function DetailSurahLayout() {
                 arti: data.arti,
                 tempat_turun: data.tempat_turun,
                 deskripsi: data.deskripsi,
-                audio: data.audio
+                audio: data.audio,
             });
             setSurah(Array.isArray(data.ayat) ? data.ayat : []);
             setBefore(data.surat_sebelumnya ?? false);
             setAfter(data.surat_selanjutnya ?? false);
+            document.title = `${data.nama_latin} — Alquranqu`;
         };
 
         if (!forceRefresh) {
-            const cached = safeJsonParse<DetailSurahs>(window.localStorage.getItem(`id_surah_${surahId}`));
-            if (cached && Array.isArray(cached.ayat)) {
+            const cached = getCachedSurahDetail(surahId);
+            if (cached) {
                 applyData(cached);
                 setAyahLoading(false);
                 return;
@@ -88,7 +97,7 @@ export default function DetailSurahLayout() {
             const result = await detailSurah(surahId);
             if (result && Array.isArray(result.ayat)) {
                 applyData(result);
-                window.localStorage.setItem(`id_surah_${result.nomor}`, JSON.stringify(result));
+                saveCachedSurahDetail(result);
             } else {
                 setErrorMsg('Gagal memuat detail surah.');
             }
@@ -107,25 +116,30 @@ export default function DetailSurahLayout() {
         }
 
         window.scrollTo({ top: 0 });
-        setRecentRead(safeJsonParse<DataRecent>(window.localStorage.getItem("recent_read")));
+        setInfoOpen(false);
+        setRecentRead(getRecentRead());
         loadSurah(String(numericId));
     }, [id, navigate, loadSurah]);
 
-    const handleSearchChange = (e: ChangeEvent<HTMLInputElement>): void => {
+    const updateQuery = (value: string): void => {
         const nextParams = new URLSearchParams(searchParams);
-        if (e.target.value !== "") {
-            nextParams.set("Ayah", e.target.value);
+        if (value !== '') {
+            nextParams.set('Ayah', value);
         } else {
-            nextParams.delete("Ayah");
+            nextParams.delete('Ayah');
         }
         setSearchParams(nextParams, { replace: true });
+    };
+
+    const handleSearchChange = (e: ChangeEvent<HTMLInputElement>): void => {
+        updateQuery(e.target.value);
     };
 
     const handleToggleMark = (ayat: DetailAyat): void => {
         if (!desc) return;
         const ayatId = ayat.id.toString();
         if (recentRead?.id === ayatId) {
-            window.localStorage.removeItem("recent_read");
+            clearRecentRead();
             setRecentRead(null);
         } else {
             const nextRecent: DataRecent = {
@@ -133,25 +147,25 @@ export default function DetailSurahLayout() {
                 nama_latin: desc.nama_latin,
                 ayat: ayat.nomor.toString(),
                 id: ayatId,
-                id_surah: desc.nomor.toString()
+                id_surah: desc.nomor.toString(),
             };
-            window.localStorage.setItem("recent_read", JSON.stringify(nextRecent));
+            saveRecentRead(nextRecent);
             setRecentRead(nextRecent);
         }
     };
 
     const handleScrollToMarked = () => {
         if (!recentRead?.id) return;
-        const el: HTMLElement | null = document.getElementById(recentRead.id);
+        const el = document.getElementById(recentRead.id);
         if (el) {
             el.scrollIntoView({
-                block: "center",
-                behavior: "smooth"
+                block: 'center',
+                behavior: 'smooth',
             });
         }
     };
 
-    const query = searchParams.get("Ayah") ?? "";
+    const query = searchParams.get('Ayah') ?? '';
     const trimmedQuery = query.trim().toLowerCase();
 
     const filteredAyah = surah.filter((ayah: DetailAyat): boolean => {
@@ -169,220 +183,270 @@ export default function DetailSurahLayout() {
         filteredAyah.some((ayah) => ayah.id.toString() === recentRead.id)
     );
 
-    const tempatTurun = desc?.tempat_turun
-        ? desc.tempat_turun.toLowerCase() === 'mekah'
-            ? 'Makkiyah'
-            : 'Madaniyah'
-        : '';
+    const showBasmalah = Boolean(
+        !ayahLoading &&
+        desc &&
+        desc.nomor !== 1 &&
+        desc.nomor !== 9 &&
+        !trimmedQuery
+    );
 
     return (
         <>
-            <div className="detail-hero">
-                <Link to="/surah" className="hero-title">القرآن الكريم</Link>
-                {ayahLoading && <DescSkeleton />}
-                {!ayahLoading && desc && (
-                    <div className="desc-container">
-                        <div className="header-desc">
-                            <div>
-                                <p className="desc-nama-latin">{desc.nama_latin}</p>
-                                <p className="desc-arti">{desc.arti}</p>
-                                <p className="desc-tempat-turun">{tempatTurun}</p>
-                            </div>
-                            <div className="text-right">
-                                <h1 className="desc-nama">{desc.nama}</h1>
-                                <p className="desc-jumlah-ayat">{desc.jumlah_ayat.toLocaleString('ar-EG')} آية</p>
-                            </div>
-                        </div>
-                        {isMarkedInCurrentSurah && recentRead && (
-                            <div className="px-5 pb-5">
-                                <button type="button" onClick={handleScrollToMarked} className="btn m-0">
-                                    Lanjutkan membaca (Ayat {recentRead.ayat})
-                                </button>
-                            </div>
-                        )}
-                    </div>
-                )}
-            </div>
-            <div className="nav-box mt-0 justify-center border-t border-b border-zinc-200 dark:border-zinc-800">
-                <div className="flex gap-3 justify-between items-center w-full max-w-[61.5rem]">
+            {/* Minimal sticky reading bar */}
+            <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/90 backdrop-blur-md">
+                <div className="container-reading flex h-14 sm:h-16 items-center justify-between gap-3">
                     <Link
                         to="/surah"
+                        id="back-to-surah-list"
                         aria-label="Kembali ke daftar surah"
-                        className="text-2xl text-teal-500 dark:text-orange-500 w-auto rounded-full p-3 hover:bg-zinc-100 hover:dark:bg-zinc-950"
+                        className="inline-flex items-center gap-2 rounded-xl px-2.5 py-1.5 -ml-2.5 text-sm font-medium text-ink-secondary transition-colors hover:bg-subtle hover:text-ink"
                     >
-                        <FaArrowLeftLong />
+                        <FaArrowLeftLong className="text-sm" />
+                        <span className="hidden sm:inline">Daftar Surah</span>
                     </Link>
-                    <div className="w-full max-w-[15rem] relative flex justify-end items-center">
-                        <Input
-                            text="Cari nomor atau arti ayat..."
-                            identify="search"
-                            value={query}
-                            onChanges={handleSearchChange}
-                            styles="pr-12 text-sm placeholder:text-zinc-400 dark:placeholder:text-zinc-600"
-                        />
-                        <div className="mr-0.5 py-2 px-4 absolute rounded-r-xl bg-zinc-100 dark:bg-zinc-900 pointer-events-none">
-                            <IoSearch className="text-xl text-teal-500 dark:text-orange-500" />
-                        </div>
+
+                    <div className="min-w-0 text-center">
+                        {desc && (
+                            <p className="text-sm font-semibold text-ink truncate">
+                                {desc.nomor}. {desc.nama_latin}
+                            </p>
+                        )}
+                    </div>
+
+                    <div className="flex items-center gap-1.5">
+                        <button
+                            type="button"
+                            id="toggle-ayah-search"
+                            aria-label="Cari ayat"
+                            aria-expanded={searchOpen}
+                            onClick={() => {
+                                if (searchOpen && query) updateQuery('');
+                                setSearchOpen((prev) => !prev);
+                            }}
+                            className={`btn-icon rounded-xl border ${
+                                searchOpen
+                                    ? 'border-accent bg-accent-soft text-accent'
+                                    : 'border-hairline bg-surface'
+                            }`}
+                        >
+                            {searchOpen ? <IoClose className="text-base" /> : <IoSearch className="text-base" />}
+                        </button>
+                        <ReadingSettings />
                     </div>
                 </div>
-            </div>
-            <div className="list-ayah-container">
+
+                {/* Collapsible slim search bar */}
+                {searchOpen && (
+                    <div className="border-t border-hairline bg-canvas/95 py-3">
+                        <div className="container-reading">
+                            <div className="relative">
+                                <IoSearch
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-base text-ink-muted"
+                                />
+                                <Input
+                                    text="Cari nomor ayat atau kata dalam terjemahan..."
+                                    identify="search"
+                                    value={query}
+                                    onChanges={handleSearchChange}
+                                    styles="pl-10 pr-9 py-2"
+                                />
+                                {query && (
+                                    <button
+                                        type="button"
+                                        aria-label="Hapus kata kunci ayat"
+                                        onClick={() => updateQuery('')}
+                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-ink-muted hover:bg-subtle hover:text-ink"
+                                    >
+                                        <IoClose className="text-base" />
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </header>
+
+            <main className="flex-1 container-reading pb-14">
+                {/* Editorial Surah Header */}
+                {ayahLoading ? (
+                    <DescSkeleton />
+                ) : (
+                    desc && (
+                        <section className="py-8 sm:py-10 text-center border-b border-hairline">
+                            <p dir="rtl" className="font-kufi text-4xl sm:text-5xl text-accent leading-snug">
+                                {desc.nama}
+                            </p>
+                            <h1 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                                {desc.nama_latin}
+                            </h1>
+                            <p className="mt-1 text-sm sm:text-base text-ink-secondary">
+                                {desc.arti}
+                            </p>
+                            <p className="mt-2 text-xs font-medium text-ink-muted">
+                                Surah ke-{desc.nomor} · {formatRevelationPlace(desc.tempat_turun)} ·{' '}
+                                {desc.jumlah_ayat} Ayat ({toArabicDigits(desc.jumlah_ayat)} آية)
+                            </p>
+
+                            {isMarkedInCurrentSurah && recentRead && (
+                                <div className="mt-5">
+                                    <button
+                                        type="button"
+                                        id="jump-to-marked-ayah"
+                                        onClick={handleScrollToMarked}
+                                        className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-soft px-4 py-1.5 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-white dark:hover:text-canvas"
+                                    >
+                                        <FaBookmark className="text-[11px]" />
+                                        <span>Lanjutkan membaca (Ayat {recentRead.ayat})</span>
+                                    </button>
+                                </div>
+                            )}
+
+                            <div className="flex justify-center">
+                                <SurahAudioPlayer src={desc.audio} surahName={desc.nama_latin} />
+                            </div>
+
+                            {desc.deskripsi && (
+                                <div className="mt-4">
+                                    <button
+                                        type="button"
+                                        onClick={() => setInfoOpen((prev) => !prev)}
+                                        aria-expanded={infoOpen}
+                                        className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted hover:text-ink transition-colors"
+                                    >
+                                        <span>Tentang surah ini</span>
+                                        <IoChevronDown
+                                            className={`text-sm transition-transform duration-150 ${
+                                                infoOpen ? 'rotate-180' : ''
+                                            }`}
+                                        />
+                                    </button>
+                                    {infoOpen && (
+                                        <div className="mt-3 rounded-2xl border border-hairline bg-surface p-4 text-left text-xs sm:text-sm leading-relaxed text-ink-secondary">
+                                            {parse(desc.deskripsi)}
+                                        </div>
+                                    )}
+                                </div>
+                            )}
+                        </section>
+                    )
+                )}
+
+                {/* Authentic Basmalah header (except Al-Fatihah and At-Taubah) */}
+                {showBasmalah && (
+                    <div className="border-b border-hairline py-7 text-center">
+                        <p dir="rtl" className="font-arab text-2xl sm:text-3xl text-ink leading-relaxed">
+                            بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+                        </p>
+                    </div>
+                )}
+
+                {/* Ayah reading stream */}
                 {errorMsg ? (
-                    <div className="flex flex-col items-center gap-3 mt-5 px-5">
-                        <p className="font-mulish text-lg text-teal-500 dark:text-orange-500 text-center">{errorMsg}</p>
+                    <div className="mt-8 rounded-2xl border border-hairline bg-surface p-8 text-center">
+                        <p className="text-sm text-ink-secondary">{errorMsg}</p>
                         <button
                             type="button"
                             onClick={() => id && loadSurah(id, true)}
-                            className="btn m-0 w-auto rounded-full"
+                            className="btn-primary mt-4"
                         >
                             Coba Lagi
                         </button>
                     </div>
                 ) : (
-                    <div className="list-ayah flex flex-col items-center justify-start">
-                        {ayahLoading && Array.from({ length: 10 }, (_, index) => (
-                            <AyahSkeleton key={index} />
-                        ))}
+                    <section aria-label="Daftar ayat">
+                        {ayahLoading &&
+                            Array.from({ length: 7 }, (_, index) => <AyahSkeleton key={index} />)}
+
                         {!ayahLoading && filteredAyah.length > 0 ? (
-                            filteredAyah.map((ayat: DetailAyat) => {
-                                const isMarked = recentRead?.id === ayat.id.toString();
-                                return (
-                                    <ListAyat
-                                        key={ayat.id}
-                                        ayat={ayat}
-                                        namaLatin={desc?.nama_latin}
-                                        isMarked={isMarked}
-                                        onToggleMark={handleToggleMark}
-                                    />
-                                );
-                            })
+                            filteredAyah.map((ayat: DetailAyat) => (
+                                <AyahItem
+                                    key={ayat.id}
+                                    ayat={ayat}
+                                    surahNumber={desc?.nomor}
+                                    surahName={desc?.nama_latin}
+                                    isMarked={recentRead?.id === ayat.id.toString()}
+                                    onToggleMark={handleToggleMark}
+                                />
+                            ))
                         ) : (
                             !ayahLoading && (
-                                <p className="font-mulish text-lg mt-5 text-teal-500 dark:text-orange-500">
-                                    Ayat tidak ditemukan.
-                                </p>
+                                <div className="my-10 rounded-2xl border border-hairline bg-surface p-8 text-center">
+                                    <p className="text-sm font-medium text-ink">
+                                        Ayat tidak ditemukan.
+                                    </p>
+                                    <button
+                                        type="button"
+                                        onClick={() => updateQuery('')}
+                                        className="btn-secondary mt-4 text-xs"
+                                    >
+                                        Tampilkan Semua Ayat
+                                    </button>
+                                </div>
                             )
                         )}
-                    </div>
+                    </section>
                 )}
-            </div>
-            <div className="mt-auto border-t border-zinc-200 bg-zinc-50 w-full sticky bottom-0 flex justify-center items-center dark:bg-zinc-900 dark:border-zinc-800">
-                <div className="flex flex-wrap gap-3 p-5 justify-between items-center w-full max-w-[61.5rem]">
-                    {!before ? (
-                        <button type="button" disabled className="bg-zinc-200 text-zinc-400 m-0 btn w-auto items-center dark:bg-zinc-800 dark:text-zinc-600">
-                            <FaArrowLeftLong className="mr-2" />
-                            Sebelumnya
-                        </button>
-                    ) : (
-                        <Link to={`/surah/${before.nomor}`} className="m-0 btn w-auto items-center">
-                            <FaArrowLeftLong className="mr-2" />
-                            Sebelumnya
-                        </Link>
-                    )}
-                    {!after ? (
-                        <button type="button" disabled className="bg-zinc-200 text-zinc-400 m-0 btn w-auto items-center dark:bg-zinc-800 dark:text-zinc-600">
-                            Selanjutnya
-                            <FaArrowRightLong className="ml-2" />
-                        </button>
-                    ) : (
-                        <Link to={`/surah/${after.nomor}`} className="m-0 btn w-auto items-center">
-                            Selanjutnya
-                            <FaArrowRightLong className="ml-2" />
-                        </Link>
-                    )}
-                </div>
-            </div>
+
+                {/* End-of-surah navigation (non-overlapping) */}
+                {!ayahLoading && !errorMsg && (
+                    <nav
+                        aria-label="Navigasi antar surah"
+                        className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-3"
+                    >
+                        {before ? (
+                            <Link
+                                to={`/surah/${before.nomor}`}
+                                className="flex items-center gap-3 rounded-2xl border border-hairline bg-surface px-4 py-3.5 transition-colors hover:border-accent/50"
+                            >
+                                <FaArrowLeftLong className="text-sm text-ink-muted shrink-0" />
+                                <div className="min-w-0 text-left">
+                                    <p className="text-[11px] uppercase tracking-wider text-ink-muted">
+                                        Surah Sebelumnya
+                                    </p>
+                                    <p className="text-sm font-semibold text-ink truncate">
+                                        {before.nomor}. {before.nama_latin}
+                                    </p>
+                                </div>
+                            </Link>
+                        ) : (
+                            <div className="hidden sm:block" />
+                        )}
+
+                        {after ? (
+                            <Link
+                                to={`/surah/${after.nomor}`}
+                                className="flex items-center justify-end gap-3 rounded-2xl border border-hairline bg-surface px-4 py-3.5 transition-colors hover:border-accent/50 sm:text-right"
+                            >
+                                <div className="min-w-0 text-left sm:text-right flex-1">
+                                    <p className="text-[11px] uppercase tracking-wider text-ink-muted">
+                                        Surah Selanjutnya
+                                    </p>
+                                    <p className="text-sm font-semibold text-ink truncate">
+                                        {after.nomor}. {after.nama_latin}
+                                    </p>
+                                </div>
+                                <FaArrowRightLong className="text-sm text-ink-muted shrink-0" />
+                            </Link>
+                        ) : (
+                            <div className="hidden sm:block" />
+                        )}
+                    </nav>
+                )}
+            </main>
+
+            {/* Subtle scroll-to-top button */}
+            {showScrollTop && (
+                <button
+                    type="button"
+                    aria-label="Kembali ke atas"
+                    onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                    className="fixed bottom-6 right-6 z-30 flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-surface text-ink-secondary shadow-md transition-colors hover:border-accent hover:text-accent"
+                >
+                    <FaArrowUp className="text-sm" />
+                </button>
+            )}
         </>
-    );
-}
-
-interface ListAyatProps {
-    ayat: DetailAyat;
-    namaLatin?: string;
-    isMarked: boolean;
-    onToggleMark: (ayat: DetailAyat) => void;
-}
-
-function ListAyat({ ayat, namaLatin, isMarked, onToggleMark }: ListAyatProps) {
-    const [copied, setCopied] = useState<boolean>(false);
-
-    const formattedArabic = (ayat.ar || '').replace(/ ࣖ/g, '').replace(/\u0656/g, 'ٍ');
-    const copyText = `${namaLatin ? `QS. ${namaLatin} Ayat ${ayat.nomor}\n\n` : ''}${formattedArabic}\n\nArtinya:\n${ayat.idn}`;
-
-    const handleCopy = async () => {
-        window.navigator.vibrate?.(100);
-        try {
-            await window.navigator.clipboard?.writeText(copyText);
-            setCopied(true);
-            setTimeout(() => {
-                setCopied(false);
-            }, 1500);
-        } catch {
-            // Clipboard API may be unavailable in non-secure contexts
-        }
-    };
-
-    const handleShare = async () => {
-        if (typeof navigator.share === 'function') {
-            try {
-                await navigator.share({
-                    url: window.location.href,
-                    text: copyText,
-                    title: namaLatin ? `Alquranqu - ${namaLatin} Ayat ${ayat.nomor}` : 'Alquranqu'
-                });
-            } catch {
-                // User cancelled share dialog
-            }
-        } else {
-            await handleCopy();
-        }
-    };
-
-    return (
-        <div
-            className={`ayat-box pt-6 max-w-[61.5rem] ${isMarked ? 'sm:border-2 sm:border-teal-500 sm:dark:border-orange-500' : ''}`}
-            id={ayat.id.toString()}
-        >
-            <div dir="rtl" className="w-full">
-                <h2 className={`ayat-arab ${isMarked ? 'bg-teal-100 dark:bg-orange-950' : ''}`}>
-                    {formattedArabic}
-                    <span className="ayat-nomor">
-                        {' '}&#64831;{ayat.nomor.toLocaleString('ar-EG')}&#64830;
-                    </span>
-                </h2>
-            </div>
-            <div className="w-full mt-3">
-                <p className="ayat-tr">{parse(ayat.tr || '')}</p>
-            </div>
-            <div className="w-full mt-1.5">
-                <p className="ayat-idn">{ayat.idn}</p>
-            </div>
-            <div className="w-full flex justify-start gap-3">
-                <button
-                    type="button"
-                    className="items-center btn rounded-full w-auto gap-2"
-                    onClick={() => onToggleMark(ayat)}
-                >
-                    {isMarked ? <FaBookmark /> : <FaRegBookmark />}
-                    {isMarked ? "Ditandai" : "Tandai"}
-                </button>
-                <button
-                    type="button"
-                    aria-label="Salin ayat"
-                    className="items-center btn rounded-full px-3 w-auto bg-zinc-200 text-teal-500 dark:text-orange-500 dark:bg-zinc-800"
-                    onClick={handleCopy}
-                >
-                    {copied ? <FaCheck /> : <FaRegCopy />}
-                </button>
-                <button
-                    type="button"
-                    aria-label="Bagikan ayat"
-                    onClick={handleShare}
-                    className="items-center btn rounded-full px-3 w-auto bg-zinc-200 text-teal-500 dark:text-orange-500 dark:bg-zinc-800"
-                >
-                    <FaRegShareFromSquare />
-                </button>
-            </div>
-        </div>
     );
 }

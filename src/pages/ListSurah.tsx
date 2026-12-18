@@ -3,10 +3,8 @@ import Footer from '../components/Layouts/FooterLayout.tsx';
 
 export default function ListSurah() {
     return (
-        <div className="index-box justify-between">
-            <div className="index-list-box">
-                <ListSurahLayout />
-            </div>
+        <div className="app-shell">
+            <ListSurahLayout />
             <Footer />
         </div>
     );
