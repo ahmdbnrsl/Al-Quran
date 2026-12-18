@@ -1,26 +1,10 @@
 import axios from 'axios';
-import type { ResultListSurah } from '../.././types/ResultListSurah.interface.ts';
+import type { ResultListSurah } from '../../types/ResultListSurah.interface.ts';
 
-const authToken: string = import.meta.env.VITE_AUTH;
-const urlApi: string = import.meta.env.VITE_URLAPI;
+const DEFAULT_API_URL = 'https://quran-api.santrikoding.com/api/';
+const urlApi: string = (import.meta.env.VITE_URLAPI || DEFAULT_API_URL).replace(/\/?$/, '/');
 
-export const listSurah = (
-    callback: (result: ResultListSurah[] | undefined) => void
-) => {
-    const options = {
-        url: urlApi + 'surah',
-        method: 'GET',
-        headers: {
-            'Authorization': authToken
-        },
-        withCredentials: true
-    }
-    axios
-    .request(options)
-    .then(res => {
-        callback(res.data);
-    })
-    .catch(() => {
-        callback(undefined);
-    })
-}
+export const listSurah = async (): Promise<ResultListSurah[]> => {
+    const res = await axios.get<ResultListSurah[]>(`${urlApi}surah`);
+    return res.data;
+};

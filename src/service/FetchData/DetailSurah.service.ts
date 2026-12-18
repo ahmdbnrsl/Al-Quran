@@ -1,32 +1,10 @@
 import axios from 'axios';
-import {
-    DetailSurahs,
-    SurahBeforeAfter,
-    Ayat,
-    DetailAyat
-} from '../.././types/ResultDetailSurah.interface.ts';
+import type { DetailSurahs } from '../../types/ResultDetailSurah.interface.ts';
 
-const authToken: string = import.meta.env.VITE_AUTH;
-const urlApi: string = import.meta.env.VITE_URLAPI;
+const DEFAULT_API_URL = 'https://quran-api.santrikoding.com/api/';
+const urlApi: string = (import.meta.env.VITE_URLAPI || DEFAULT_API_URL).replace(/\/?$/, '/');
 
-export const detailSurah = (
-    id: string | undefined,
-    callback: (result: DetailSurahs | undefined) => void
-) => {
-    const options = {
-        url: urlApi + 'surah/' + id,
-        method: 'GET',
-        headers: {
-            'Authorization': authToken
-        },
-        withCredentials: true
-    }
-    axios
-    .request(options)
-    .then(res => {
-        callback(res.data);
-    })
-    .catch(() => {
-        callback(undefined);
-    })
-}
+export const detailSurah = async (id: string): Promise<DetailSurahs> => {
+    const res = await axios.get<DetailSurahs>(`${urlApi}surah/${id}`);
+    return res.data;
+};

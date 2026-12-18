@@ -50,56 +50,14 @@
     .nav-box {
         @apply z-50 flex shadow-2xl shadow-zinc-300 justify-between items-center sticky top-0 px-5 py-3 w-full bg-zinc-50 dark:bg-zinc-900 dark:shadow-zinc-950
     }
-    .main-box {
-        @apply bg-center bg-no-repeat bg-cover sm:bg-light-theme bg-zinc-100 sm:p-5 w-full min-h-screen sm:dark:bg-dark-theme dark:bg-zinc-900
-    }
-    .auth-box {
-        @apply pb-5 w-full flex flex-col items-center justify-center sm:max-w-lg bg-zinc-100 sm:rounded-xl sm:shadow-2xl sm:shadow-zinc-500 dark:bg-zinc-900 sm:dark:shadow-zinc-950
-    }
-    .title {
-        @apply w-full text-center mt-8 pb-8 text-4xl text-teal-500 font-normal font-kufi border-b border-zinc-200 dark:text-orange-500 dark:border-zinc-800
-    }
     .hero-title {
         @apply text-zinc-50 text-4xl font-kufi dark:text-zinc-900
-    }
-    .auth-title {
-        @apply mt-5 mb-2 px-5 w-full text-xl font-mulish font-bold text-teal-500 dark:text-orange-500
-    }
-    .input-group {
-        @apply relative px-5 mt-4 w-full
-    }
-    .input-label {
-        @apply px-2 bg-zinc-100 absolute left-5 -translate-y-3 font-mulish font-normal text-zinc-400 mx-3 font-normal text-sm dark:text-zinc-400 dark:bg-zinc-900
     }
     .input {
         @apply w-full font-normal font-mulish outline-0 bg-zinc-100 px-4 py-2 border-2 border-zinc-200 rounded-xl text-zinc-500 focus:border-teal-500 active:border-teal-500 focus:font-medium active:font-medium focus:text-teal-500 active:text-teal-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:focus:border-orange-500 dark:active:border-orange-500 dark:focus:text-orange-500 dark:active:text-orange-500
     }
     .btn {
-        @apply text-sm cursor-pointer flex justify-center font-mulish font-bold mt-6 w-full text-zinc-50 py-2 px-5 rounded-xl bg-teal-500 dark:text-zinc-950 dark:bg-orange-500 hover:scale-[1.025] disabled:hover:scale-100
-    }
-    .btn-bar {
-        @apply cursor-pointer p-2 text-3xl text-teal-500 rounded-full hover:bg-zinc-200 active:bg-zinc-200 dark:text-orange-500 dark:hover:bg-zinc-950 dark:active:bg-zinc-950
-    }
-    .foot-auth {
-        @apply mt-8 mb-5 px-5 font-mulish font-normal text-zinc-500 font-normal text-sm dark:text-zinc-300
-    }
-    .navigate-auth {
-        @apply font-mulish font-bold text-teal-500 dark:text-orange-500
-    }
-    .message {
-        @apply mb-3 px-5 font-mulish font-bold text-sm w-full text-teal-500 dark:text-orange-500
-    }
-    .modal-container {
-        @apply absolute top-20 w-full max-w-[61.5rem] flex justify-end mt-2
-    }
-    .modal {
-        @apply flex flex-col items-center shadow-2xl shadow-zinc-400 w-full max-w-xs rounded-2xl bg-zinc-50 dark:bg-zinc-900 dark:shadow-zinc-950 py-3 px-5
-    }
-    .name {
-        @apply mt-4 font-mulish font-bold text-teal-500 text-xl dark:text-orange-500
-    }
-    .username {
-        @apply -mt-1 font-mulish font-normal text-sm text-zinc-400 dark:text-zinc-400
+        @apply text-sm cursor-pointer flex justify-center font-mulish font-bold mt-6 w-full text-zinc-50 py-2 px-5 rounded-xl bg-teal-500 dark:text-zinc-950 dark:bg-orange-500 hover:scale-[1.025] disabled:hover:scale-100 disabled:cursor-not-allowed
     }
     .list-surah-container {
         @apply w-full flex justify-center p-5
@@ -114,16 +72,16 @@
         @apply gap-0 w-full max-w-[61.5rem] flex flex-wrap justify-center sm:gap-3
     }
     .surah-box {
-        @apply flex justify-between w-full px-4 py-3 rounded bg-zinc-50 shadow shadow-2xl shadow-zinc-200 border border-zinc-200 items-center dark:bg-zinc-900 dark:shadow-zinc-950 dark:border-zinc-800
+        @apply flex justify-between w-full px-4 py-3 rounded bg-zinc-50 shadow-2xl shadow-zinc-200 border border-zinc-200 items-center dark:bg-zinc-900 dark:shadow-zinc-950 dark:border-zinc-800
     }
     .ayat-box {
-        @apply border-0 rounded-none shadow-none flex flex-col w-full p-5 sm:rounded-xl bg-zinc-50 sm:shadow sm:shadow-2xl sm:shadow-zinc-200 sm:border sm:border-zinc-200 items-start dark:bg-zinc-900 sm:dark:shadow-zinc-950 sm:dark:border-zinc-800
+        @apply border-0 rounded-none shadow-none flex flex-col w-full p-5 sm:rounded-xl bg-zinc-50 sm:shadow-2xl sm:shadow-zinc-200 sm:border sm:border-zinc-200 items-start dark:bg-zinc-900 sm:dark:shadow-zinc-950 sm:dark:border-zinc-800
     }
     .icon-star {
         @apply text-teal-500 text-3xl dark:text-orange-500
     }
     .nama_surah {
-        @apply text-zinc-700 font-medium font-mulish font-bold text-sm dark:text-zinc-300
+        @apply text-zinc-700 font-mulish font-bold text-sm dark:text-zinc-300
     }
     .arti_surah {
         @apply text-zinc-500 text-xs
@@ -154,9 +112,6 @@
     }
     .desc-jumlah-ayat {
         @apply font-arab mt-2 text-lg text-teal-300 font-semibold dark:text-orange-400
-    }
-    .desc-desc {
-        @apply text-xs bg-teal-900 text-zinc-100 rounded-2xl w-full p-5 flex flex-col items-center dark:bg-orange-950
     }
     .ayat-arab {
         @apply bg-zinc-100 rounded-xl px-2 leading-[4.5rem] text-2xl text-zinc-700 font-arab dark:text-zinc-200 dark:bg-zinc-800

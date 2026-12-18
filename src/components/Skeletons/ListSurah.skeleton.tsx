@@ -1,9 +1,8 @@
-import Skeleton, { SkeletonTheme } from 'react-loading-skeleton';
+import Skeleton from 'react-loading-skeleton';
 
-export default () => {
-    
+export default function ListSurahSkeleton() {
     const isDarkMode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    
+
     return (
         <div
         className="surah-box"
