@@ -1,45 +1,43 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import Register from './pages/Register.tsx';
-import Login from './pages/Login.tsx';
 import ListSurah from './pages/ListSurah.tsx';
-import DetailSurah from './pages/DetailSurah.tsx'
-import PrivacyPolicy from './pages/PrivacyPolicy.tsx'
+import DetailSurah from './pages/DetailSurah.tsx';
+import PrivacyPolicy from './pages/PrivacyPolicy.tsx';
 import Home from './pages/Home.tsx';
-import NotFound from './pages/404.tsx'
-import './index.css'
-import 'react-loading-skeleton/dist/skeleton.css'
+import NotFound from './pages/404.tsx';
+import './index.css';
+import 'react-loading-skeleton/dist/skeleton.css';
 
 const router = createBrowserRouter([
     {
         path: "/",
-        element: <Home/>,
-        errorElement: <NotFound/>
+        element: <Home />,
+        errorElement: <NotFound />
     },
     {
         path: "/surah",
-        element: <ListSurah/>
-    },
-    {
-        path: "/daftar",
-        element: <Register/>
-    },
-    {
-        path: "/masuk",
-        element: <Login/>
+        element: <ListSurah />,
+        errorElement: <NotFound />
     },
     {
         path: "/surah/:id",
-        element: <DetailSurah/>
+        element: <DetailSurah />,
+        errorElement: <NotFound />
     },
     {
         path: "/kebijakan_privasi",
-        element: <PrivacyPolicy/>
+        element: <PrivacyPolicy />,
+        errorElement: <NotFound />
+    },
+    {
+        path: "*",
+        element: <NotFound />
     }
-])
+]);
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <RouterProvider router={router}/>
+    <RouterProvider router={router} />
   </React.StrictMode>,
-)
+);

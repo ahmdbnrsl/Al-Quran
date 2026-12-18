@@ -1,21 +1,24 @@
 import { ChangeEventHandler } from 'react';
-export default (
-    {type, text, identify, onChanges, styles}: {
-        type?: string,
-        text?: string,
-        identify?: string,
-        onChanges?: ChangeEventHandler<HTMLInputElement>,
-        styles?: string
-    }) => {
+
+interface InputProps {
+    type?: string;
+    text?: string;
+    identify?: string;
+    value?: string;
+    onChanges?: ChangeEventHandler<HTMLInputElement>;
+    styles?: string;
+}
+
+export default function Input({ type = 'text', text, identify, value, onChanges, styles = '' }: InputProps) {
     return (
         <input
-        className={`peer input placeholder:text-transparent ${styles}`}
-        type={type ? type : 'text'}
-        placeholder={text}
-        id={identify}
-        name={identify}
-        onChange={onChanges}
-        //required
+            className={`input ${styles}`}
+            type={type}
+            placeholder={text}
+            id={identify}
+            name={identify}
+            value={value}
+            onChange={onChanges}
         />
-    )
+    );
 }
